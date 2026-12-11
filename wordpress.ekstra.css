@@ -1,0 +1,129 @@
+.bm-analyse {
+  --bm-brown: #773c23;
+  --bm-copper: #a26d50;
+  --bm-ink: #211d1a;
+  --bm-cream: #f9f7f6;
+  --bm-process: #d1dddf;
+  --bm-teal: #b0c4c6;
+  --bm-pad: clamp(20px, 2.5vw, 40px);
+  --bm-serif: Georgia, "Times New Roman", serif;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  color: var(--bm-ink);
+  background: #fff;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.bm-analyse *, .bm-analyse *::before, .bm-analyse *::after { box-sizing: border-box; }
+.bm-analyse :is(h1, h2, h3, p, ol) { margin: 0; color: inherit; }
+.bm-analyse h1, .bm-analyse .bm-booking h2 {
+  color: var(--bm-brown);
+  font-family: var(--bm-serif);
+  font-weight: 400;
+  line-height: 1.12;
+}
+.bm-analyse h1 { font-size: clamp(2rem, 3.8vw, 3.65rem); overflow-wrap: break-word; }
+.bm-analyse h2 { font-size: clamp(1.55rem, 3vw, 2.55rem); font-weight: 400; line-height: 1.15; }
+.bm-analyse h3 { font-size: 1.08rem; line-height: 1.25; font-weight: 700; }
+.bm-analyse p { margin-top: .5em; }
+.bm-analyse a { text-underline-offset: .2em; }
+.bm-analyse :is(a, summary):focus-visible { outline: 2px solid var(--bm-brown); outline-offset: 4px; }
+
+.bm-analyse .bm-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  background: var(--bm-cream);
+}
+.bm-analyse .bm-hero-copy { padding: var(--bm-pad); }
+.bm-analyse .bm-hero-copy p { font-size: clamp(1rem, 1.6vw, 1.4rem); max-width: 39ch; }
+.bm-analyse .bm-crumb {
+  margin-bottom: clamp(16px, 2.5vw, 36px);
+  color: var(--bm-brown);
+  font: .9rem/1.5 var(--bm-serif);
+}
+.bm-analyse .bm-crumb a { color: inherit; }
+.bm-analyse .bm-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: .5em 1.15em;
+  border: 1px solid var(--bm-copper);
+  border-radius: 999px;
+  color: var(--bm-brown);
+  background: #fff;
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.bm-analyse .bm-button:hover { color: #fff; background: var(--bm-brown); }
+
+.bm-analyse .bm-photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bm-analyse .bm-photo { display: grid; position: relative; min-width: 0; background: #eee5db; }
+.bm-analyse .bm-photo + .bm-photo { background: #e5dbcf; }
+.bm-analyse .bm-hero-photos { min-height: clamp(300px, 40vw, 550px); }
+.bm-analyse .bm-salon-photos .bm-photo { aspect-ratio: 4 / 3; }
+.bm-analyse .bm-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bm-analyse .bm-placeholder {
+  place-self: center;
+  padding: 14px;
+  color: #634c3c;
+  text-align: center;
+  font-size: .9rem;
+}
+
+.bm-analyse .bm-section { padding: clamp(34px, 5vw, 68px) var(--bm-pad); }
+.bm-analyse .bm-intro { max-width: 52ch; }
+.bm-analyse .bm-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 5vw, 75px);
+  margin: clamp(24px, 4vw, 52px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bm-analyse .bm-cards > * {
+  padding: 12px clamp(0px, 1vw, 14px) 0;
+  border-top: 1px solid var(--bm-copper);
+}
+.bm-analyse .bm-process { margin-top: clamp(16px, 3vw, 38px); background: var(--bm-process); }
+.bm-analyse .bm-number { display: block; color: var(--bm-brown); font-weight: 700; }
+
+.bm-analyse .bm-video-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  gap: clamp(24px, 6vw, 90px);
+  align-items: center;
+  margin-block: clamp(24px, 4vw, 48px);
+  padding-block: clamp(16px, 2vw, 28px);
+  border-block: 1px solid #d6c6bd;
+}
+.bm-analyse .bm-video { display: grid; aspect-ratio: 7 / 5; border: 1px solid #aaa19a; }
+.bm-analyse .bm-video video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.bm-analyse .bm-video-section p { max-width: 39ch; }
+.bm-analyse .bm-faq { max-width: 1020px; margin-inline: auto; }
+.bm-analyse .bm-faq h2 { margin-bottom: 24px; }
+.bm-analyse details { padding-block: 13px; border-bottom: 1px solid #d6c6bd; }
+.bm-analyse summary { cursor: pointer; font-weight: 650; }
+.bm-analyse details p { max-width: 62ch; }
+.bm-analyse .bm-prices { background: var(--bm-teal); padding: clamp(22px, 4vw, 56px); }
+.bm-analyse .bm-price-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.bm-analyse .bm-booking { padding: clamp(36px, 5vw, 65px) var(--bm-pad); background: var(--bm-teal); text-align: center; }
+
+@media (max-width: 720px) {
+  .bm-analyse .bm-hero, .bm-analyse .bm-cards, .bm-analyse .bm-video-section { grid-template-columns: 1fr; }
+  .bm-analyse .bm-hero-photos { min-height: 0; }
+  .bm-analyse .bm-hero-photos .bm-photo { aspect-ratio: 4 / 5; }
+}
+
+.bm-analyse .bm-section[aria-labelledby="bm-pris"] {
+  padding-inline: 0;
+}
