@@ -1,0 +1,421 @@
+<style>
+.bm-analyse {
+  --bm-brown: #773c23;
+  --bm-copper: #a26d50;
+  --bm-cream: #f9f7f6;
+  --bm-process: #d1dddf;
+  --bm-teal: #b0c4c6;
+  --bm-padding: clamp(20px, 3vw, 44px);
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  background: #fff;
+  color: #211d1a;
+  line-height: 1.5;
+}
+
+.bm-analyse *,
+.bm-analyse *::before,
+.bm-analyse *::after {
+  box-sizing: border-box;
+}
+
+.bm-analyse :is(h1, h2, h3, p, ol) {
+  margin: 0;
+  color: inherit;
+}
+
+.bm-analyse h1,
+.bm-analyse .bm-booking h2 {
+  color: var(--bm-brown);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.bm-analyse h1 {
+  font-size: clamp(2rem, 3.8vw, 3.65rem);
+  overflow-wrap: break-word;
+}
+
+.bm-analyse h2 {
+  font-size: clamp(1.55rem, 3vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.bm-analyse h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.bm-analyse p {
+  margin-top: .55em;
+}
+
+.bm-analyse :is(a, summary):focus-visible {
+  outline: 2px solid var(--bm-brown);
+  outline-offset: 4px;
+}
+
+.bm-analyse .bm-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  background: var(--bm-cream);
+}
+
+.bm-analyse .bm-hero-copy {
+  padding: var(--bm-padding);
+}
+
+.bm-analyse .bm-hero-copy p {
+  max-width: 39ch;
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
+}
+
+.bm-analyse .bm-crumb {
+  margin-bottom: clamp(16px, 2.5vw, 36px);
+  color: var(--bm-brown);
+  font-size: .9rem;
+}
+
+.bm-analyse .bm-crumb a {
+  color: inherit;
+}
+
+.bm-analyse .bm-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: .5em 1.15em;
+  border: 1px solid var(--bm-copper);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--bm-brown);
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bm-analyse .bm-button:hover {
+  background: var(--bm-brown);
+  color: #fff;
+}
+
+.bm-analyse .bm-photo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.bm-analyse .bm-photo {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  background: #eee5db;
+}
+
+.bm-analyse .bm-photo + .bm-photo {
+  background: #e5dbcf;
+}
+
+.bm-analyse .bm-hero-photos {
+  min-height: clamp(300px, 40vw, 550px);
+}
+
+.bm-analyse .bm-salon-photos .bm-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.bm-analyse .bm-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bm-analyse .bm-placeholder {
+  place-self: center;
+  padding: 14px;
+  color: #634c3c;
+  text-align: center;
+  font-size: .9rem;
+}
+
+.bm-analyse .bm-section {
+  padding: clamp(34px, 5vw, 68px) var(--bm-padding);
+}
+
+.bm-analyse .bm-intro {
+  max-width: 52ch;
+}
+
+.bm-analyse .bm-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 5vw, 75px);
+  margin: clamp(24px, 4vw, 52px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bm-analyse .bm-cards > * {
+  padding: 12px clamp(0px, 1vw, 14px) 0;
+  border-top: 1px solid var(--bm-copper);
+}
+
+.bm-analyse .bm-process {
+  margin-top: clamp(16px, 3vw, 38px);
+  background: var(--bm-process);
+}
+
+.bm-analyse .bm-number {
+  display: block;
+  color: var(--bm-brown);
+  font-weight: 700;
+}
+
+.bm-analyse .bm-video-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 90px);
+  margin-block: clamp(24px, 4vw, 48px);
+  padding-block: clamp(16px, 2vw, 28px);
+  border-block: 1px solid #d6c6bd;
+}
+
+.bm-analyse .bm-video {
+  display: grid;
+  aspect-ratio: 7 / 5;
+  border: 1px solid #aaa19a;
+}
+
+.bm-analyse .bm-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bm-analyse .bm-video-section p {
+  max-width: 39ch;
+}
+
+.bm-analyse .bm-faq {
+  max-width: 1020px;
+  margin-inline: auto;
+}
+
+.bm-analyse .bm-faq h2 {
+  margin-bottom: 24px;
+}
+
+.bm-analyse details {
+  padding-block: 13px;
+  border-bottom: 1px solid #d6c6bd;
+}
+
+.bm-analyse summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.bm-analyse details p {
+  max-width: 62ch;
+}
+
+.bm-analyse .bm-prices {
+  padding: clamp(22px, 4vw, 56px);
+  background: var(--bm-teal);
+}
+
+.bm-analyse .bm-price-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.bm-analyse .bm-booking {
+  padding: clamp(36px, 5vw, 65px) var(--bm-padding);
+  background: var(--bm-teal);
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .bm-analyse .bm-hero,
+  .bm-analyse .bm-cards,
+  .bm-analyse .bm-video-section {
+    grid-template-columns: 1fr;
+  }
+
+  .bm-analyse .bm-hero-photos {
+    min-height: 0;
+  }
+
+  .bm-analyse .bm-hero-photos .bm-photo {
+    aspect-ratio: 4 / 5;
+  }
+}
+</style>
+
+<div class="bm-analyse">
+<section class="bm-hero" aria-labelledby="bm-analyse-titel">
+  <div class="bm-hero-copy">
+    <nav class="bm-crumb" aria-label="Brødkrummesti">
+      <a href="https://bymaise.ibenmaluna.dk/behandlinger/">Behandlinger</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">Hår- og hovedbundsanalyse</span>
+    </nav>
+
+    <h1 id="bm-analyse-titel">Hår- og hovedbundsanalyse</h1>
+
+    <p>
+      Fedtede rødder, tørre spidser eller tvivl om din hårpleje?
+      Hos By Maise i Strib kigger jeg nærmere på din hovedbund med
+      et lille kamera og giver dig råd, du kan bruge derhjemme.
+    </p>
+
+    <p>
+      <strong>Analysen er første trin i Ler Ritual og Balance Ritual.</strong>
+      Efter analysen fortsætter vi med det ritual, du har valgt.
+    </p>
+
+    <a class="bm-button" href="#bm-pris">Se ritualer og priser</a>
+  </div>
+
+  <div class="bm-photo-pair bm-hero-photos">
+    <div class="bm-photo">
+      <img src="https://bymaise.ibenmaluna.dk/wp-content/uploads/2026/12/maskine.jpg" alt="Skærm og kamera til hovedbundsanalyse hos By Maise" decoding="async">
+    </div>
+
+    <div class="bm-photo">
+      <img src="https://bymaise.ibenmaluna.dk/wp-content/uploads/2026/12/Head-spa-stol.png" alt="Behandlingspladsen hos By Maise" decoding="async">
+    </div>
+  </div>
+</section>
+
+  <section class="bm-section" aria-labelledby="bm-udbytte">
+    <h2 id="bm-udbytte">Hvad får du ud af en analyse?</h2>
+    <p class="bm-intro">Du får et nærmere kig på din hovedbund og hjælp til at vælge, hvad du vil ændre i din hårpleje. Vi tager udgangspunkt i det, du selv oplever, og taler om, hvad du kan prøve derhjemme.</p>
+
+    <div class="bm-cards">
+      <article>
+        <h3>Se din hovedbund tæt på</h3>
+        <p>Med kameraet kan vi se områder, der er svære at kigge på selv. Jeg viser dig, hvad jeg lægger mærke til, for eksempel synlige flager eller fedt ved hårrødderne.</p>
+      </article>
+      <article>
+        <h3>Giv rødder og spidser forskellig pleje</h3>
+        <p>Hvis rødderne hurtigt bliver fedtede, mens spidserne føles tørre, kan du prøve at bruge shampooen ved hovedbunden og balsammen i længderne.</p>
+      </article>
+      <article>
+        <h3>Find ud af, hvor du skal begynde</h3>
+        <p>Vi gennemgår det, du allerede bruger, og finder en ændring, der passer ind i din hverdag. Det kan handle om, hvor tit du vasker håret, eller hvordan du bruger dine produkter.</p>
+      </article>
+    </div>
+  </section>
+
+<div class="bm-photo-pair bm-salon-photos">
+  <div class="bm-photo">
+    <img src="http://bymaise.ibenmaluna.dk/wp-content/uploads/2026/12/IMG_8879.jpeg;" alt="Levende lys i behandlingsrummet hos By Maise" loading="lazy">
+  </div>
+
+  <div class="bm-photo">
+    <img src="http://bymaise.ibenmaluna.dk/wp-content/uploads/2026/12/IMG_8876.jpeg" alt="Hylder med hårplejeprodukter hos By Maise" loading="lazy">
+  </div>
+</div>
+
+  <section class="bm-section bm-process" aria-labelledby="bm-forloeb">
+    <h2 id="bm-forloeb">Sådan foregår hår- og hovedbundsanalysen</h2>
+        <p>Når du booker et ritual hos By Maise, er hår- og hovedbundsanalysen inkluderet. Her kan du se, hvordan selve analysen foregår under dit besøg.</p>
+
+    <ol class="bm-cards" role="list">
+      <li>
+        <span class="bm-number" aria-hidden="true">01</span>
+        <h3>Vi taler om dit hår</h3>
+        <p>Du fortæller, hvad du oplever med dit hår og din hovedbund, hvilke produkter du bruger, og hvad du gerne vil have hjælp til.</p>
+      </li>
+      <li>
+        <span class="bm-number" aria-hidden="true">02</span>
+        <h3>Vi kigger med kameraet</h3>
+        <p>Jeg deler håret og kigger på udvalgte områder med et lille kamera. Du kan se med på skærmen, mens jeg forklarer, hvad vi ser.</p>
+      </li>
+      <li>
+        <span class="bm-number" aria-hidden="true">03</span>
+        <h3>Du får en personlig anbefaling</h3>
+        <p>Vi samler op på det, vi har set, og finder et første skridt, du kan prøve hjemme. Jeg forklarer, hvordan det passer ind i din rutine.</p>
+      </li>
+    </ol>
+  </section>
+
+<section class="bm-section bm-video-section" aria-labelledby="bm-analyse-naerbillede">
+  <div class="bm-photo-pair">
+    <div class="bm-photo" style="aspect-ratio: 4 / 5;">
+      <img src="http://bymaise.ibenmaluna.dk/wp-content/uploads/2026/12/hovedbundsanalyse1.png" alt="Methe undersøger kundens hovedbund med et lille kamera" loading="lazy">
+    </div>
+
+    <div class="bm-photo" style="aspect-ratio: 4 / 5;">
+      <img src="http://bymaise.ibenmaluna.dk/wp-content/uploads/2026/12/hovedbundsanalyse2.png" alt="Forstørret billede af hovedbund og hårstrå på skærmen" loading="lazy">
+    </div>
+  </div>
+
+  <div>
+    <h2 id="bm-analyse-naerbillede">Hvad fortæller et nærbillede?</h2>
+    <p> Når jeg ser på din hovedbund, tager jeg højde for, hvornår du sidst har vasket eller stylet dit hår. Bruger du for eksempel tørshampoo langs skilningen, er det værd at vide, hvis jeg ser små lyse partikler mellem hårene.
+
+Ser jeg flager ved hårgrænsen, kan jeg kigge et andet sted på hovedbunden for at se, om de også er der. Det, du fortæller om, hvornår du lægger mærke til flagerne, hjælper mig med at forstå det, jeg ser.</p>
+  </div>
+</section>
+
+  <section class="bm-section bm-pris-sektion" aria-labelledby="bm-pris">
+    <div class="bm-prices">
+      <h2 id="bm-pris">Pris og varighed</h2>
+      <p class="bm-intro">Analysen indgår som første trin i disse ritualer. Priserne gælder hele behandlingen.</p>
+
+      <div class="bm-cards bm-price-cards">
+        <article>
+          <h3>Ler Ritual</h3>
+          <p><strong>75 min. · 799 kr.</strong></p>
+          <p>Pleje med ler og havtang, hovedbundsmassage, vask, føn og styling.</p>
+        </article>
+        <article>
+          <h3>Balance Ritual</h3>
+          <p><strong>90 min. · 1.099 kr.</strong></p>
+          <p>Pleje med salte og urter, udvidet hovedbundsmassage og hårvask.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bm-section bm-faq" aria-labelledby="bm-spoergsmaal">
+    <h2 id="bm-spoergsmaal">Ofte stillede spørgsmål</h2>
+
+    <details>
+      <summary>Hvem kan have glæde af en analyse?</summary>
+      <p>Analysen er til dig, der er nysgerrig på din hovedbund eller i tvivl om din daglige hårpleje. Du kan sagtens komme med ét spørgsmål, for eksempel om pleje af fedtede rødder eller tørre længder.</p>
+    </details>
+    <details>
+      <summary>Skal jeg forberede noget?</summary>
+      <p>Du må gerne tage et billede af de produkter, du bruger, og tænke over, hvornår du lægger mærke til det, du gerne vil tale om. Spørg mig ved booking, hvis du er i tvivl om hårvask eller styling inden besøget.</p>
+    </details>
+    <details>
+      <summary>Hvad er forskellen på en analyse og Head Spa?</summary>
+      <p>Ved analysen kigger vi på din hovedbund og taler om pleje. Head Spa er en salonbehandling med tid til hovedbundspleje og afslapning. Ved Ler Ritual og Balance Ritual begynder vi med en analyse.</p>
+    </details>
+    <details>
+      <summary>Skal jeg købe produkter bagefter?</summary>
+      <p>Nej. Vi tager gerne udgangspunkt i det, du allerede har derhjemme, og taler om, hvad du eventuelt kan bruge på en anden måde.</p>
+    </details>
+    <details>
+      <summary>Kan jeg få en analyse uden at booke et ritual?</summary>
+      <p><a href="mailto:bymaise5500@gmail.com">Skriv til mig</a>, hvis du vil høre om muligheden for at få en analyse ved dit næste besøg. Så hjælper jeg dig med at finde ud af, hvilken tid du skal vælge.</p>
+    </details>
+  </section>
+
+  <section class="bm-booking" aria-labelledby="bm-booking-titel">
+    <h2 id="bm-booking-titel">Tid til at blive klogere på dit hår?</h2>
+    <a class="bm-button" href="https://bymaise.planway.com/">Book tid</a>
+  </section>
+</div>
